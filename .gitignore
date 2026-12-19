@@ -1,0 +1,6 @@
+tmp/
+logs/
+ci-results/
+*.log
+!results/*.log
+.DS_Store

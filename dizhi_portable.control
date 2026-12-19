@@ -1,0 +1,3 @@
+comment = 'dizhi_portable (帝雉可攜版): pure SQL/PL/pgSQL portable edition of dizhi (commercial allocation, Taiwan VAT, progressive tiered fees, amortization, NPV/CAGR, Taiwan uppercase currency, reconciliation & day proration)'
+default_version = '0.1.0'
+relocatable = true

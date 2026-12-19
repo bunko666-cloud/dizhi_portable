@@ -1,0 +1,70 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+CREATE TABLE
+CREATE TABLE
+=== 1. Catalog & Attribute Parity (pg_proc) ===
+ schema_name | fn_count | immutable_cnt | parallel_safe_cnt | strict_cnt 
+-------------+----------+---------------+-------------------+------------
+ dizhi_rust  |       16 |            16 |                16 |         16
+ dp_std      |       16 |            16 |                16 |         16
+ dp_tle      |       16 |            16 |                16 |         16
+(3 rows)
+
+DO
+=== 2. Running 3-Way Oracle Vectors ===
+DO
+=== 3. Error Parity (SQLSTATE 22023) & STRICT NULL Parity ===
+DO
+DO
+=== 4. GENERATED STORED Column & Expression Index Test ===
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+INSERT 0 4
+ id | gross_amt | tax_rounded | vat_tax_tle |            upper_tw            
+----+-----------+-------------+-------------+--------------------------------
+  1 |      1050 |          50 | 50          | 壹仟零伍拾元整
+  2 |     10500 |         500 | 500         | 壹萬零伍佰元整
+  3 |    123456 |        5879 | 5879        | 壹拾貳萬參仟肆佰伍拾陸元整
+  4 |   9999999 |      476190 | 476190      | 玖佰玖拾玖萬玖仟玖佰玖拾玖元整
+(4 rows)
+
+DO
+=== 5. 3-Way Oracle Summary ===
+   category   |            fn_name            | total_vectors | exact_matches | mismatches 
+--------------+-------------------------------+---------------+---------------+------------
+ catalog      | pg_proc_parity                |             3 |             3 |          0
+ error_parity | sqlstate_22023                |            51 |            51 |          0
+ oracle       | dizhi_allocate_equal          |           120 |           120 |          0
+ oracle       | dizhi_allocate_exact          |           160 |           160 |          0
+ oracle       | dizhi_amortize_period         |           100 |           100 |          0
+ oracle       | dizhi_amortize_summary        |            80 |            80 |          0
+ oracle       | dizhi_cagr                    |            80 |            80 |          0
+ oracle       | dizhi_effective_rate          |           100 |           100 |          0
+ oracle       | dizhi_npv                     |            80 |            80 |          0
+ oracle       | dizhi_pmt                     |           100 |           100 |          0
+ oracle       | dizhi_prorate_days            |           100 |           100 |          0
+ oracle       | dizhi_reconcile_diff          |            80 |            80 |          0
+ oracle       | dizhi_round_half_even         |           160 |           160 |          0
+ oracle       | dizhi_round_tw_tax            |           100 |           100 |          0
+ oracle       | dizhi_tiered_fee              |           100 |           100 |          0
+ oracle       | dizhi_tw_amount_upper         |           200 |           200 |          0
+ oracle       | dizhi_tw_vat_add              |           130 |           130 |          0
+ oracle       | dizhi_tw_vat_split            |           130 |           130 |          0
+ pg_features  | generated_stored_and_expr_idx |             4 |             4 |          0
+ strict_null  | all_16_functions              |            16 |            16 |          0
+(20 rows)
+
+ total_vectors | exact_matches | total_mismatches | total_3way_evals 
+---------------+---------------+------------------+------------------
+          1894 |          1894 |                0 |             5682
+(1 row)
+
+=== Failures (should be 0 rows) ===
+ id | category | fn_name | case_desc | rust_val | std_val | tle_val 
+----+----------+---------+-----------+----------+---------+---------
+(0 rows)
+
+ROLLBACK
