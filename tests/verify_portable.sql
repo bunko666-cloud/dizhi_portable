@@ -24,10 +24,10 @@ BEGIN
 END $$;
 
 \echo === T01 catalog ===
-SELECT pg_temp.ck('catalog: 16 dizhi functions', count(*)::text, '16') FROM pg_proc WHERE proname LIKE 'dizhi\_%';
-SELECT pg_temp.ck('catalog: all IMMUTABLE', count(*)::text, '16') FROM pg_proc WHERE proname LIKE 'dizhi\_%' AND provolatile = 'i';
-SELECT pg_temp.ck('catalog: all PARALLEL SAFE', count(*)::text, '16') FROM pg_proc WHERE proname LIKE 'dizhi\_%' AND proparallel = 's';
-SELECT pg_temp.ck('catalog: all STRICT', count(*)::text, '16') FROM pg_proc WHERE proname LIKE 'dizhi\_%' AND proisstrict;
+SELECT pg_temp.ck('catalog: 16 dizhi functions', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
+SELECT pg_temp.ck('catalog: all IMMUTABLE', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.provolatile = 'i';
+SELECT pg_temp.ck('catalog: all PARALLEL SAFE', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proparallel = 's';
+SELECT pg_temp.ck('catalog: all STRICT', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proisstrict;
 SELECT pg_temp.ck('catalog: all 16 in target schema', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
 
 \echo === T02 dizhi_allocate_exact ===
