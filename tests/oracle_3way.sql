@@ -58,9 +58,9 @@ BEGIN
         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
         WHERE n.nspname = v_s AND p.proname LIKE 'dizhi\_%'
           AND p.provolatile = 'i' AND p.proparallel = 's' AND p.proisstrict;
-        IF v_cnt <> 16 THEN
+        IF v_cnt <> 19 THEN
             INSERT INTO oracle_failures(category, fn_name, case_desc, rust_val, std_val, tle_val)
-            VALUES ('catalog', v_s, 'expected 16 IMMUTABLE/PARALLEL SAFE/STRICT functions', '16', v_cnt::text, v_cnt::text);
+            VALUES ('catalog', v_s, 'expected 19 IMMUTABLE/PARALLEL SAFE/STRICT functions', '19', v_cnt::text, v_cnt::text);
         END IF;
     END LOOP;
 

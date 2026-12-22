@@ -1263,23 +1263,8 @@ $fn$;
 -- dizhi_portable 0.1.0 -> 0.2.0
 -- Adds dizhi_irr, dizhi_xirr and dizhi_mirr.
 
-CREATE FUNCTION dizhi_portable_rate_npv(r numeric, cashflows numeric[], years numeric[])
-RETURNS numeric
-LANGUAGE plpgsql
-IMMUTABLE STRICT PARALLEL SAFE
-AS $fn$
-DECLARE
-    s numeric := 0;
-    i integer;
-BEGIN
-    FOR i IN 1..pg_catalog.cardinality(cashflows) LOOP
-        s := s + cashflows[i] / power(1 + r, years[i]);
-    END LOOP;
-    RETURN s;
-END;
-$fn$;
 
-CREATE FUNCTION dizhi_portable_solve_rate(cashflows numeric[], years numeric[], guess numeric, label text)
+CREATE FUNCTION portable_rate_solve(cashflows numeric[], years numeric[], guess numeric, label text)
 RETURNS numeric
 LANGUAGE plpgsql
 IMMUTABLE STRICT PARALLEL SAFE
@@ -1388,28 +1373,6 @@ END;
 $fn$;
 
 
-CREATE FUNCTION dizhi_portable_call_solve(cashflows numeric[], years numeric[], guess numeric, label text)
-RETURNS numeric
-LANGUAGE plpgsql
-IMMUTABLE STRICT PARALLEL SAFE
-SET search_path = pg_catalog, pg_temp
-AS $fn$
-DECLARE
-    sch text;
-    result numeric;
-BEGIN
-    SELECT n.nspname INTO sch
-    FROM pg_catalog.pg_proc p
-    JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
-    WHERE p.proname = 'dizhi_portable_solve_rate'
-    ORDER BY p.oid
-    LIMIT 1;
-    EXECUTE pg_catalog.format('SELECT %I.dizhi_portable_solve_rate($1, $2, $3, $4)', sch)
-        INTO result
-        USING cashflows, years, guess, label;
-    RETURN result;
-END;
-$fn$;
 
 CREATE FUNCTION dizhi_irr(cashflows numeric[], guess numeric DEFAULT 0.1)
 RETURNS numeric
@@ -1449,10 +1412,10 @@ BEGIN
     SELECT n.nspname INTO sch
     FROM pg_catalog.pg_proc p
     JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
-    WHERE p.proname = 'dizhi_portable_solve_rate'
+    WHERE p.proname = 'portable_rate_solve'
     ORDER BY p.oid
     LIMIT 1;
-    EXECUTE 'SELECT ' || pg_catalog.quote_ident(sch) || '.dizhi_portable_solve_rate($1, $2, $3, $4)'
+    EXECUTE 'SELECT ' || pg_catalog.quote_ident(sch) || '.portable_rate_solve($1, $2, $3, $4)'
         INTO result
         USING cashflows, years, guess, 'irr';
     RETURN result;
@@ -1508,10 +1471,10 @@ BEGIN
     SELECT n.nspname INTO sch
     FROM pg_catalog.pg_proc p
     JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
-    WHERE p.proname = 'dizhi_portable_solve_rate'
+    WHERE p.proname = 'portable_rate_solve'
     ORDER BY p.oid
     LIMIT 1;
-    EXECUTE 'SELECT ' || pg_catalog.quote_ident(sch) || '.dizhi_portable_solve_rate($1, $2, $3, $4)'
+    EXECUTE 'SELECT ' || pg_catalog.quote_ident(sch) || '.portable_rate_solve($1, $2, $3, $4)'
         INTO result
         USING cashflows, years, guess, 'xirr';
     RETURN result;

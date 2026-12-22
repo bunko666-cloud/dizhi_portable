@@ -47,7 +47,7 @@ for m in plain fs tle; do
     plain)
       {
         $PSQL -d $db -v ON_ERROR_STOP=1 -c "CREATE SCHEMA dizhi_portable"
-        $PSQL -d $db -v ON_ERROR_STOP=1 -c "SET search_path = dizhi_portable, public;" -f "$ROOT/sql/dizhi_portable--0.1.0.sql"
+        $PSQL -d $db -v ON_ERROR_STOP=1 -c "SET search_path = dizhi_portable, public;" -f "$ROOT/sql/dizhi_portable--0.2.0.sql"
       } > "$L" 2>&1 || irc=$?
       ;;
     fs)

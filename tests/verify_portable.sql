@@ -24,11 +24,11 @@ BEGIN
 END $$;
 
 \echo === T01 catalog ===
-SELECT pg_temp.ck('catalog: 16 dizhi functions', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
-SELECT pg_temp.ck('catalog: all IMMUTABLE', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.provolatile = 'i';
-SELECT pg_temp.ck('catalog: all PARALLEL SAFE', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proparallel = 's';
-SELECT pg_temp.ck('catalog: all STRICT', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proisstrict;
-SELECT pg_temp.ck('catalog: all 16 in target schema', count(*)::text, '16') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
+SELECT pg_temp.ck('catalog: 19 dizhi functions', count(*)::text, '19') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
+SELECT pg_temp.ck('catalog: all IMMUTABLE', count(*)::text, '19') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.provolatile = 'i';
+SELECT pg_temp.ck('catalog: all PARALLEL SAFE', count(*)::text, '19') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proparallel = 's';
+SELECT pg_temp.ck('catalog: all STRICT', count(*)::text, '19') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%' AND p.proisstrict;
+SELECT pg_temp.ck('catalog: all 19 in target schema', count(*)::text, '19') FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = :'schema' AND p.proname LIKE 'dizhi\_%';
 
 \echo === T02 dizhi_allocate_exact ===
 SELECT dizhi_allocate_exact(1000, ARRAY[1, 2, 3], 0) AS sample_allocate_exact;
