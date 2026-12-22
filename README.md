@@ -10,11 +10,11 @@
 
 **台灣野生動物 × PostgreSQL 擴充家族第 10 號成員（純 SQL / PL/pgSQL 可攜版）**
 
-Rust / `pgrx` 擴充 **[dizhi（帝雉）](https://github.com/bunko666-cloud/dizhi) 0.1.0** 的純 SQL / PL/pgSQL 可攜版：提供精確商業分攤、台灣 5% 營業稅拆算與外加、累進階梯費率與實質有效費率、等額本息攤還、NPV／CAGR、台灣中文大寫金額、對帳差異分析與按日比例計費。
+Rust / `pgrx` 擴充 **[dizhi（帝雉）](https://github.com/bunko666-cloud/dizhi) 0.2.0** 的純 SQL / PL/pgSQL 可攜版：提供精確商業分攤、台灣 5% 營業稅拆算與外加、累進階梯費率與實質有效費率、等額本息攤還、NPV／CAGR、台灣中文大寫金額、對帳差異分析與按日比例計費。
 
 適用於無法上傳 C / Rust `.so` 的託管 PostgreSQL（Amazon RDS、Aurora、Google Cloud SQL、AlloyDB、Azure Database for PostgreSQL、Supabase、Neon）。只使用 PostgreSQL 內建的 `numeric`、`jsonb` 與 PL/pgSQL，**不需要任何外部擴充、不需要編譯器、不需 superuser（plain SQL／`pg_tle` 模式）**，完整支援 **PostgreSQL 14–19**。
 
-## 公開函式（16 支，與 Rust `dizhi 0.1.0` 同名、同簽章、同預設值、同屬性）
+## 公開函式（19 支，與 Rust `dizhi 0.2.0` 同名、同簽章、同預設值、同屬性）
 
 | # | 分組 | 函式簽章 | 屬性 |
 |---:|---|---|---|
@@ -31,6 +31,9 @@ Rust / `pgrx` 擴充 **[dizhi（帝雉）](https://github.com/bunko666-cloud/diz
 | 11 | C 攤還與現值 | `dizhi_amortize_period(principal numeric, annual_rate numeric, periods integer, target_period integer, scale integer DEFAULT 0) -> jsonb` | IMMUTABLE STRICT PARALLEL SAFE |
 | 12 | C 攤還與現值 | `dizhi_npv(rate numeric, cashflows numeric[]) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
 | 13 | C 攤還與現值 | `dizhi_cagr(begin_val numeric, end_val numeric, years numeric) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
+| 17 | C 攤還與現值 | `dizhi_irr(cashflows numeric[], guess numeric DEFAULT 0.1) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
+| 18 | C 攤還與現值 | `dizhi_xirr(cashflows numeric[], dates date[], guess numeric DEFAULT 0.1) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
+| 19 | C 攤還與現值 | `dizhi_mirr(cashflows numeric[], finance_rate numeric, reinvest_rate numeric) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
 | 14 | D 台灣商務帳務 | `dizhi_tw_amount_upper(amount bigint) -> text` | IMMUTABLE STRICT PARALLEL SAFE |
 | 15 | D 台灣商務帳務 | `dizhi_reconcile_diff(expected numeric, actual numeric, tolerance numeric DEFAULT 0) -> jsonb` | IMMUTABLE STRICT PARALLEL SAFE |
 | 16 | D 台灣商務帳務 | `dizhi_prorate_days(amount numeric, used_days integer, total_days integer, scale integer DEFAULT 0) -> numeric` | IMMUTABLE STRICT PARALLEL SAFE |
@@ -40,7 +43,7 @@ Rust / `pgrx` 擴充 **[dizhi（帝雉）](https://github.com/bunko666-cloud/diz
 ### 1. Plain SQL（最通用，免 superuser，RDS / Supabase / AlloyDB 直接執行）
 
 ```bash
-psql -X -v ON_ERROR_STOP=1 -d YOURDB -f sql/dizhi_portable--0.1.0.sql
+psql -X -v ON_ERROR_STOP=1 -d YOURDB -f sql/dizhi_portable--0.2.0.sql
 ```
 
 ### 2. `pg_tle`（Amazon RDS / Aurora 託管擴充模式）
@@ -54,7 +57,7 @@ psql -X -v ON_ERROR_STOP=1 -d YOURDB -c "CREATE EXTENSION dizhi_portable;"
 
 ```bash
 EXTDIR=$(pg_config --sharedir)/extension
-sudo cp dizhi_portable.control sql/dizhi_portable--0.1.0.sql "$EXTDIR/"
+sudo cp dizhi_portable.control sql/dizhi_portable--0.2.0.sql "$EXTDIR/"
 psql -X -v ON_ERROR_STOP=1 -d YOURDB -c "CREATE EXTENSION dizhi_portable;"
 ```
 
